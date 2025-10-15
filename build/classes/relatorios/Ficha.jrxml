@@ -1,0 +1,147 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Waves_Landscape" language="java" pageWidth="842" pageHeight="595" orientation="Landscape" columnWidth="802" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="0" uuid="e115bc59-fd0f-446b-a585-04725e27d7f0">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="YWNhZGVtaWFfZGIuZmljaGFfZXhlcmNpY2lvIEFTICwxMjEsMjAsMmM5NTZmOTMtMTEwOC00NTI4&#xa;LThhNWYtMzExZmJhZjdkNGQ1Ow=="/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Conexao 0207"/>
+	<style name="Title" fontName="Arial" fontSize="26.0" bold="true"/>
+	<style name="SubTitle" forecolor="#666666" fontName="Arial" fontSize="18.0"/>
+	<style name="Column header" forecolor="#FFFFFF" fontName="Arial" fontSize="12.0" bold="true"/>
+	<style name="Detail" fontName="Arial" fontSize="12.0"/>
+	<parameter name="P_ID_FICHA" class="java.lang.Integer"/>
+	<query language="SQL"><![CDATA[
+	    SELECT
+	         e.nome AS nome_exercicio,
+	         e.grupo_muscular,
+	         e.descricao,
+	         f.observacoes AS observacoes_ficha,
+	         DATEDIFF(f.data_validade, CURDATE()) AS dias_restantes
+	    FROM
+	         academia_db.ficha_exercicio fe
+	    JOIN
+	         academia_db.exercicio e ON fe.id_exercicio = e.id_exercicio
+	    JOIN
+	         academia_db.ficha f ON fe.id_ficha = f.id_ficha
+	    WHERE
+	         fe.id_ficha = $P{P_ID_FICHA}
+	]]></query>
+	<field name="nome_exercicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="id_ficha"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_ficha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ficha_exercicio"/>
+	</field>
+	<field name="grupo_muscular" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="id_exercicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_exercicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ficha_exercicio"/>
+	</field>
+	<field name="descricao" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.label" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ficha_exercicio"/>
+	</field>
+	<field name="observacoes_ficha" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="observacoes_ficha"/>
+		<property name="com.jaspersoft.studio.field.label" value="observacoes_ficha"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ficha_exercicio"/>
+	</field>
+	<field name="dias_restantes" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="dias_restantes"/>
+		<property name="com.jaspersoft.studio.field.label" value="dias_restantes"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="ficha_exercicio"/>
+	</field>
+	<background height="575" splitType="Stretch"/>
+	<title height="190" splitType="Stretch">
+		<element kind="staticText" uuid="4cc7088e-c95f-4396-b587-426e412dd24d" x="630" y="13" width="70" height="22" hTextAlign="Right">
+			<text><![CDATA[Data:]]></text>
+			<box rightPadding="4"/>
+		</element>
+		<element kind="textField" uuid="edeaeea6-5f38-4faa-9d11-810477356bb1" x="710" y="13" width="100" height="20" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="9112bdeb-8cda-46c3-a3e1-38f3be395ee3" x="145" y="11" width="280" height="25" fontSize="19.0" bold="true">
+			<text><![CDATA[Academia Corpo e Movimento]]></text>
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="56cd1d3a-73b2-4d4f-9fd9-55bd6fb11528" x="145" y="36" width="160" height="24" fontSize="14.0">
+			<text><![CDATA[Rua Avenida Neymar]]></text>
+		</element>
+		<element kind="staticText" uuid="611a71d6-46fb-40fc-bd7c-d59fdbb0b7bd" x="145" y="60" width="170" height="19" fontSize="14.0">
+			<text><![CDATA[Divinopolis, 35501000]]></text>
+		</element>
+		<element kind="image" uuid="e723dbec-686b-4060-b848-1e8e4651f3d7" x="2" y="0" width="79" height="75">
+                    <expression><![CDATA["C:/Users/wende/Downloads/SistemaAcademia-Finalizado/SistemaAcademiaFazido/SistemaAcademiaRetorno1MarcoEnrico/SistemaAcademia/SistemaAcademia/src/images/Gemini_Generated_Image_3497bw3497bw3497.png"]]></expression>
+                </element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="26" splitType="Stretch">
+		<element kind="frame" uuid="35d90a9b-bb7e-4ec4-bfa2-68be1967d6b2" mode="Opaque" x="0" y="5" width="800" height="20" backcolor="#666666">
+			<element kind="staticText" uuid="0be3010a-6930-4cf0-b266-49ce81a790e9" x="0" y="3" width="129" height="15" style="Column header">
+				<text><![CDATA[Nome do Exercicio]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="66f04951-f544-4ef3-adbd-e240f60f1b29"/>
+			</element>
+			<element kind="staticText" uuid="6f38f2b7-5eef-44f0-a1db-6cdbf7823e7b" x="130" y="3" width="119" height="15" style="Column header">
+				<text><![CDATA[Grupo Muscular]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="007eadd6-f4af-48b5-b339-51d45a5e6423"/>
+			</element>
+			<element kind="staticText" uuid="64ebbac3-9ca8-4dc7-8688-0915107b0d17" x="249" y="3" width="131" height="15" style="Column header">
+				<text><![CDATA[Descrição]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="007eadd6-f4af-48b5-b339-51d45a5e6423"/>
+			</element>
+			<element kind="staticText" uuid="1670c5ce-8dda-41b5-8d16-1d142604e38a" x="384" y="3" width="245" height="15" style="Column header">
+				<text><![CDATA[Observações da Ficha]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="007eadd6-f4af-48b5-b339-51d45a5e6423"/>
+			</element>
+			<element kind="staticText" uuid="f0891956-de76-4dc3-8119-fbe2852e1256" x="630" y="3" width="161" height="15" style="Column header">
+				<text><![CDATA[Dias Restantes]]></text>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="007eadd6-f4af-48b5-b339-51d45a5e6423"/>
+			</element>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="30" splitType="Stretch">
+			<element kind="frame" uuid="89a3da05-fdde-4ffe-965f-cc476f72e3ab" x="-3" y="1" width="805" height="25">
+				<element kind="textField" uuid="6e922009-81be-45a3-b721-77fd0bd84ad1" x="3" y="3" width="128" height="15" style="Detail">
+					<expression><![CDATA[$F{nome_exercicio}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="66f04951-f544-4ef3-adbd-e240f60f1b29"/>
+				</element>
+				<element kind="textField" uuid="1e812c4e-97d7-4550-b294-1553cf587d54" x="132" y="2" width="128" height="15">
+					<expression><![CDATA[$F{grupo_muscular}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5e0808d1-d906-423e-9311-340aef358bb6"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+				<element kind="textField" uuid="3c044001-d944-4931-9274-d36f18bb0835" x="253" y="2" width="128" height="15" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{descricao}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="76cef418-9200-434c-b211-37f6f1d5ca87"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+				<element kind="textField" uuid="867a0606-d17e-464c-bb2d-1408c0d87ff9" x="383" y="3" width="249" height="15" textAdjust="StretchHeight">
+					<expression><![CDATA[$F{observacoes_ficha}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="573e3aaf-61e4-4367-a12f-6385c94b72b5"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+				<element kind="textField" uuid="346781db-e4a8-460f-ab3e-55df8f983287" x="628" y="2" width="171" height="15">
+					<expression><![CDATA[$F{dias_restantes}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1243c8e3-5fa5-4a24-9fec-b08cb16563a7"/>
+					<property name="com.jaspersoft.studio.unit.width" value="px"/>
+					<property name="com.jaspersoft.studio.unit.height" value="px"/>
+				</element>
+			</element>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</band>
+	</detail>
+	<columnFooter splitType="Stretch"/>
+	<pageFooter height="39" splitType="Stretch">
+		<element kind="textField" uuid="95484ca0-40b4-4752-95d8-1afbc33c820b" x="671" y="0" width="131" height="20" forecolor="#000000" fontSize="12.0" pattern="EEEEE dd MMMMM yyyy" bold="false" hTextAlign="Right" style="Column header">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="0ec52099-dcd7-42f4-8baa-f3874f05208a" x="2" y="0" width="178" height="20" fontSize="12.0">
+			<text><![CDATA[Academia Corpo e Movimento]]></text>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>

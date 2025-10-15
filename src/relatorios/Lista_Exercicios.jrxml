@@ -1,0 +1,153 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Cherry" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="13acf49e-4913-4d1b-bccc-113817ad15d1">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="YWNhZGVtaWFfZGIuZXhlcmNpY2lvIEFTICw5MCw0MCxjOWE2MWQ2OS0wODFlLTRhNGUtYjliZC1i&#xa;MjZjY2Q0NWVkZDk7"/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Conexao 0207"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50.0" bold="false"/>
+	<style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18.0" bold="false"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14.0" bold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle mode="Opaque" backcolor="#F0EFEF">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<query language="SQL"><![CDATA[SELECT
+     e.id_exercicio,
+     e.nome AS nome_exercicio,
+     e.descricao,
+     e.grupo_muscular,
+     eq.nome AS nome_equipamento
+FROM
+     academia_db.exercicio e
+INNER JOIN
+     academia_db.equipamento eq ON e.id_equipamento_preferencial = eq.id_equipamento]]></query>
+	<field name="id_exercicio" class="java.lang.Integer">
+		<property name="com.jaspersoft.studio.field.name" value="id_exercicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_exercicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="exercicio"/>
+	</field>
+	<field name="nome_exercicio" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome_exercicio"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome_exercicio"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="exercicio"/>
+	</field>
+	<field name="descricao" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.label" value="descricao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="exercicio"/>
+	</field>
+	<field name="grupo_muscular" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="grupo_muscular"/>
+		<property name="com.jaspersoft.studio.field.label" value="grupo_muscular"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="exercicio"/>
+	</field>
+	<field name="nome_equipamento" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="id_equipamento_preferencial"/>
+		<property name="com.jaspersoft.studio.field.label" value="id_equipamento_preferencial"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="exercicio"/>
+	</field>
+	<background splitType="Stretch"/>
+	<title height="190" splitType="Stretch">
+		<element kind="frame" uuid="6c6ca4e1-17cd-4913-93d6-5e670ea9ae8a" mode="Opaque" x="1" y="81" width="555" height="95" backcolor="#003049">
+			<element kind="staticText" uuid="a2a2cac8-5a7d-4487-8c54-dab235ce4e21" x="90" y="0" width="390" height="66" bold="false" style="Title">
+				<text><![CDATA[Lista de Exercicios]]></text>
+			</element>
+			<element kind="staticText" uuid="8978eac3-c578-41c9-837e-48d2b0184642" x="40" y="52" width="490" height="29" fontSize="22.0" bold="false" style="SubTitle">
+				<text><![CDATA[Exercicios presentes na Academia Corpo e Movimento]]></text>
+			</element>
+		</element>
+		<element kind="staticText" uuid="c3569ffa-0a5a-44f9-9e14-b9b9e17e6718" x="415" y="10" width="50" height="20" hTextAlign="Right">
+			<text><![CDATA[Data:]]></text>
+			<box rightPadding="4"/>
+		</element>
+		<element kind="textField" uuid="69676208-8b1c-4b88-a464-6b7cbc0b5919" x="465" y="10" width="84" height="20" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="47e2b1d5-60ea-41da-83b4-b89e1a0534a1" x="95" y="0" width="295" height="25" fontSize="19.0" bold="true">
+			<text><![CDATA[Academia Corpo e Movimento]]></text>
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="76101ba7-a2a7-4c4e-8482-5a90597667a8" x="95" y="25" width="205" height="15">
+			<text><![CDATA[Rua Avenida Neymar]]></text>
+		</element>
+		<element kind="staticText" uuid="d86588df-1461-4ecf-9f84-27f11982f469" x="95" y="40" width="205" height="15">
+			<text><![CDATA[Divinopolis, 35501000]]></text>
+		</element>
+		<element kind="image" uuid="e723dbec-686b-4060-b848-1e8e4651f3d7" x="2" y="0" width="79" height="75">
+                    <expression><![CDATA["C:/Users/wende/Downloads/SistemaAcademia-Finalizado/SistemaAcademiaFazido/SistemaAcademiaRetorno1MarcoEnrico/SistemaAcademia/SistemaAcademia/src/images/Gemini_Generated_Image_3497bw3497bw3497.png"]]></expression>
+                </element>
+		<element kind="line" uuid="cd8e8b5a-7f49-4de7-8a32-12c95842f8ef" x="0" y="75" width="556" height="1">
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<pageHeader splitType="Stretch"/>
+	<columnHeader height="38" splitType="Stretch">
+		<element kind="staticText" uuid="5ae8c30b-2a6c-485b-b465-c6d5726fb8f6" x="0" y="0" width="90" height="18" forecolor="#000000" bold="true" style="Column header">
+			<text><![CDATA[Cod Exercicio]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="317b475e-3678-48c5-b7c7-a016db3109ed"/>
+		</element>
+		<element kind="staticText" uuid="e379009e-9030-41e1-acaf-47cf0d45fe4a" x="90" y="0" width="131" height="18" forecolor="#000000" bold="true" style="Column header">
+			<text><![CDATA[Nome]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="23d4fd77-a1da-4d75-9eaa-f8eb54bdd78e"/>
+		</element>
+		<element kind="staticText" uuid="ba1dbf5c-a5ea-4a7b-bf59-839649557f8e" x="221" y="0" width="111" height="18" forecolor="#000000" bold="true" style="Column header">
+			<text><![CDATA[Descricao]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9a66a035-cead-4760-816d-806946338139"/>
+		</element>
+		<element kind="staticText" uuid="815fb6b4-b07f-4693-89f6-7dc014b8f8e4" x="333" y="0" width="57" height="34" forecolor="#000000" bold="true" style="Column header">
+			<text><![CDATA[Grupo muscular]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="83cd4304-e8d4-4018-aff1-2f7b8d56ad13"/>
+		</element>
+		<element kind="staticText" uuid="b012995b-abd0-4d31-b7f0-4d8389695ad3" x="444" y="0" width="111" height="18" forecolor="#000000" bold="true" style="Column header">
+			<text><![CDATA[Equipamento Preferencial]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="bb07b538-469a-4273-8990-9c4b760215ef"/>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</columnHeader>
+	<detail>
+		<band height="18" splitType="Stretch">
+			<element kind="frame" uuid="b50221b5-8254-440b-8c6f-1f0b138c9259" mode="Opaque" x="0" y="0" width="555" height="18" style="Row">
+				<element kind="textField" uuid="942e74eb-1060-499d-9d89-87058bb1daec" positionType="Float" x="0" y="0" width="90" height="18" fontSize="14.0" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{id_exercicio}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="317b475e-3678-48c5-b7c7-a016db3109ed"/>
+				</element>
+				<element kind="textField" uuid="c5b7112c-8a65-413e-8511-54407fc04745" positionType="Float" x="90" y="0" width="131" height="18" fontSize="14.0" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{nome_exercicio}]]></expression>
+				</element>
+				<element kind="textField" uuid="43564488-4aae-45d8-a9b5-6c3a628b23c1" positionType="Float" x="222" y="0" width="111" height="18" fontSize="14.0" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{descricao}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="9a66a035-cead-4760-816d-806946338139"/>
+				</element>
+				<element kind="textField" uuid="6f6798eb-fd6d-4a0e-8e4f-a156ac0f3795" positionType="Float" x="333" y="0" width="111" height="18" fontSize="14.0" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{grupo_muscular}]]></expression>
+					<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="83cd4304-e8d4-4018-aff1-2f7b8d56ad13"/>
+				</element>
+				<element kind="textField" uuid="9d119e74-8987-4cac-b90e-787a750fd02b" positionType="Float" x="444" y="0" width="111" height="18" fontSize="14.0" textAdjust="StretchHeight" style="Detail">
+					<expression><![CDATA[$F{nome_equipamento}]]></expression>
+				</element>
+			</element>
+		</band>
+	</detail>
+	<columnFooter height="7" splitType="Stretch">
+		<element kind="line" uuid="1133a906-5b71-476e-9f3e-bc97c97058c1" positionType="FixRelativeToBottom" x="0" y="3" width="555" height="1">
+			<pen lineWidth="0.5" lineColor="#999999"/>
+		</element>
+	</columnFooter>
+	<pageFooter height="25" splitType="Stretch">
+		<element kind="frame" uuid="729c3539-f946-4d0e-a0a7-bda2815ea1b0" mode="Opaque" x="0" y="1" width="555" height="24" forecolor="#D0B48E" backcolor="#A9A9A9">
+			<element kind="textField" uuid="4834e99c-7f6c-485a-b098-50e5187f2ab4" x="513" y="0" width="40" height="20" forecolor="#FFFFFF" fontSize="10.0" evaluationTime="Report" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[" " + $V{PAGE_NUMBER}]]></expression>
+			</element>
+			<element kind="textField" uuid="9825b46e-76f1-469a-abb8-a1cc27aad685" x="433" y="0" width="80" height="20" forecolor="#FFFFFF" fontSize="10.0" bold="false" hTextAlign="Right" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA["Page "+$V{PAGE_NUMBER}+" of"]]></expression>
+			</element>
+			<element kind="textField" uuid="137d38c7-1a83-4fc5-b156-9d5f1b1a0ddc" x="2" y="1" width="197" height="20" forecolor="#FFFFFF" fontSize="10.0" pattern="EEEEE dd MMMMM yyyy" bold="false" vTextAlign="Middle" style="Column header">
+				<expression><![CDATA[new java.util.Date()]]></expression>
+			</element>
+		</element>
+	</pageFooter>
+	<summary splitType="Stretch"/>
+</jasperReport>

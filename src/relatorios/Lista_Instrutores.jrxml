@@ -1,0 +1,204 @@
+<!-- Created with Jaspersoft Studio version 7.0.3.final using JasperReports Library version 7.0.3-41034ca841d452f3305ba55b9042260aaa1ab5dd  -->
+<jasperReport name="Invoice" language="java" pageWidth="595" pageHeight="842" columnWidth="535" leftMargin="20" rightMargin="20" topMargin="20" bottomMargin="20" uuid="4eedbb89-b4f6-4469-9ab6-f642a1688cf7">
+	<property name="com.jaspersoft.studio.data.sql.tables" value="YWNhZGVtaWFfZGIuaW5zdHJ1dG9yIEFTICwxMzUsMTYsZmY4ZTAwNTEtNGVlZi00MTEwLWFhNTQt&#xa;Y2RjOGEwZjAyM2Y3Ow=="/>
+	<property name="com.jaspersoft.studio.data.defaultdataadapter" value="Conexao 0207"/>
+	<style name="Title" forecolor="#FFFFFF" fontName="Times New Roman" fontSize="50.0" bold="false" pdfFontName="Times-Bold"/>
+	<style name="SubTitle" forecolor="#CCCCCC" fontName="Times New Roman" fontSize="18.0" bold="false" pdfFontName="Times-Roman"/>
+	<style name="Column header" forecolor="#666666" fontName="Times New Roman" fontSize="14.0" bold="true"/>
+	<style name="Detail" mode="Transparent" fontName="Times New Roman"/>
+	<style name="Row" mode="Transparent" fontName="Times New Roman" pdfFontName="Times-Roman">
+		<conditionalStyle mode="Opaque" backcolor="#EEEFF0">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<style name="Table">
+		<box>
+			<pen lineWidth="1.0" lineColor="#000000"/>
+			<topPen lineWidth="1.0" lineColor="#000000"/>
+			<leftPen lineWidth="1.0" lineColor="#000000"/>
+			<bottomPen lineWidth="1.0" lineColor="#000000"/>
+			<rightPen lineWidth="1.0" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TH" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_CH" mode="Opaque" backcolor="#CACED0">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+	</style>
+	<style name="Table_TD" mode="Opaque" backcolor="#FFFFFF">
+		<box>
+			<pen lineWidth="0.5" lineColor="#000000"/>
+			<topPen lineWidth="0.5" lineColor="#000000"/>
+			<leftPen lineWidth="0.5" lineColor="#000000"/>
+			<bottomPen lineWidth="0.5" lineColor="#000000"/>
+			<rightPen lineWidth="0.5" lineColor="#000000"/>
+		</box>
+		<conditionalStyle backcolor="#D8D8D8">
+			<conditionExpression><![CDATA[$V{REPORT_COUNT}%2 == 0]]></conditionExpression>
+		</conditionalStyle>
+	</style>
+	<dataset name="tableDataset" uuid="f13e6d36-5148-4ecc-bbe3-3035def80980">
+		<query language="sql"><![CDATA[]]></query>
+	</dataset>
+	<query language="SQL"><![CDATA[SELECT nome,
+	cpf,
+	data_nascimento,
+	telefone,
+	email,
+	especialidade,
+	data_contratacao
+FROM academia_db.instrutor]]></query>
+	<field name="nome" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="nome"/>
+		<property name="com.jaspersoft.studio.field.label" value="nome"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="cpf" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="cpf"/>
+		<property name="com.jaspersoft.studio.field.label" value="cpf"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="data_nascimento" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_nascimento"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_nascimento"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="telefone" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="telefone"/>
+		<property name="com.jaspersoft.studio.field.label" value="telefone"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="email" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="email"/>
+		<property name="com.jaspersoft.studio.field.label" value="email"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="especialidade" class="java.lang.String">
+		<property name="com.jaspersoft.studio.field.name" value="especialidade"/>
+		<property name="com.jaspersoft.studio.field.label" value="especialidade"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<field name="data_contratacao" class="java.sql.Date">
+		<property name="com.jaspersoft.studio.field.name" value="data_contratacao"/>
+		<property name="com.jaspersoft.studio.field.label" value="data_contratacao"/>
+		<property name="com.jaspersoft.studio.field.tree.path" value="instrutor"/>
+	</field>
+	<title height="190" splitType="Stretch">
+		<element kind="line" uuid="806ce5df-1219-4876-ae0c-ca7405b1f246" x="0" y="80" width="556" height="1">
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="0f86baff-6386-4f3f-b3fe-2388707babe8" x="415" y="10" width="50" height="20" hTextAlign="Right">
+			<text><![CDATA[Data:]]></text>
+			<box rightPadding="4"/>
+		</element>
+		<element kind="textField" uuid="bb10dbe1-0a4f-4722-9953-c163b63cf979" x="465" y="10" width="84" height="20" pattern="EEEEE dd MMMMM yyyy">
+			<expression><![CDATA[new java.util.Date()]]></expression>
+		</element>
+		<element kind="staticText" uuid="e622555d-198b-4ccd-a4a1-c59c53304058" x="95" y="0" width="295" height="25" fontSize="19.0" bold="true">
+			<text><![CDATA[Academia Corpo e Movimento]]></text>
+			<property name="local_mesure_unitheight" value="pixel"/>
+			<property name="com.jaspersoft.studio.unit.height" value="px"/>
+		</element>
+		<element kind="staticText" uuid="c226e44d-3bb5-4145-b0b3-903bf1d79fde" x="95" y="25" width="205" height="15">
+			<text><![CDATA[Rua Avenida Neymar]]></text>
+		</element>
+		<element kind="staticText" uuid="b96f7183-44f8-43ad-ba60-43d8fbf50b6e" x="95" y="40" width="205" height="15">
+			<text><![CDATA[Divinopolis, 35501000]]></text>
+		</element>
+		<element kind="image" uuid="e723dbec-686b-4060-b848-1e8e4651f3d7" x="2" y="0" width="79" height="75">
+                    <expression><![CDATA["C:/Users/wende/Downloads/SistemaAcademia-Finalizado/SistemaAcademiaFazido/SistemaAcademiaRetorno1MarcoEnrico/SistemaAcademia/SistemaAcademia/src/images/Gemini_Generated_Image_3497bw3497bw3497.png"]]></expression>
+                </element>
+		<element kind="frame" uuid="ec191c05-0ceb-450b-94c2-bfce943b5650" mode="Opaque" x="-1" y="85" width="555" height="95" backcolor="#003049">
+			<element kind="staticText" uuid="ce438cf0-5d0a-4989-8ec2-a8c571a8f52e" x="96" y="0" width="400" height="60" forecolor="#FFFFFF" fontSize="46.0" bold="false">
+				<text><![CDATA[Lista de Instrutores]]></text>
+				<property name="com.jaspersoft.studio.unit.width" value="px"/>
+				<property name="com.jaspersoft.studio.unit.height" value="px"/>
+			</element>
+			<element kind="staticText" uuid="b7fadcbf-9295-44b6-8e4c-46cff8677513" x="120" y="60" width="344" height="30" forecolor="#FFFFFF" fontSize="17.0">
+				<text><![CDATA[Instrutores da Academia Corpo e Movimento]]></text>
+			</element>
+		</element>
+		<property name="com.jaspersoft.studio.unit.height" value="px"/>
+	</title>
+	<columnHeader height="20">
+		<element kind="staticText" uuid="3cf9f402-fc9c-4284-9940-968241ea3517" positionType="Float" x="0" y="0" width="79" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Nome]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="60d1713d-35ff-4f85-b377-25895893c088"/>
+		</element>
+		<element kind="staticText" uuid="36928b52-32e4-446a-b7f5-5d1db98a51fe" positionType="Float" x="79" y="0" width="71" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[CPF]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1abaf88d-95d7-4e9d-9cc4-b8a813f8cdf2"/>
+		</element>
+		<element kind="staticText" uuid="2c05d11a-ecf8-430d-8b74-d1f6008d1310" positionType="Float" x="150" y="0" width="80" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Nascimento]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5d453fd1-d09b-48ba-8a20-b5ffbaf51560"/>
+		</element>
+		<element kind="staticText" uuid="32dd23ec-b4a2-4ed4-bc59-ea49e4c858eb" positionType="Float" x="230" y="0" width="79" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Telefone]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a8d70f5d-35f8-4623-89e7-ce7ed657ca38"/>
+		</element>
+		<element kind="staticText" uuid="00bac502-8629-461f-8b85-97ca395cded4" positionType="Float" x="309" y="0" width="79" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Email]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70263ad4-4c04-47ca-83c7-b72b66e99a77"/>
+		</element>
+		<element kind="staticText" uuid="369c01a6-dfc2-4713-a1a6-c7b867c0c9c4" positionType="Float" x="389" y="0" width="79" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Especialidade]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f9e37f89-d05d-4a63-b396-db424c67d34d"/>
+		</element>
+		<element kind="staticText" uuid="dac86ab2-524a-4852-84d6-2f545e07d796" positionType="Float" x="468" y="0" width="85" height="20" forecolor="#000000" fontName="Arial" fontSize="12.0" bold="true" style="Column header">
+			<text><![CDATA[Contratacao]]></text>
+			<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6ce3e506-4d51-42e7-b78e-54c19f381d0a"/>
+		</element>
+	</columnHeader>
+	<detail>
+		<band height="20">
+			<element kind="textField" uuid="6af5cc29-4663-435a-bc8d-c34ac8208fd5" positionType="Float" x="0" y="0" width="79" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{nome}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="60d1713d-35ff-4f85-b377-25895893c088"/>
+			</element>
+			<element kind="textField" uuid="45de0a46-8953-4e37-8fdf-0972128f8795" positionType="Float" x="79" y="0" width="71" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{cpf}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="1abaf88d-95d7-4e9d-9cc4-b8a813f8cdf2"/>
+			</element>
+			<element kind="textField" uuid="53255b87-1040-4209-b9de-b490928b4087" positionType="Float" x="150" y="0" width="80" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{data_nascimento}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="5d453fd1-d09b-48ba-8a20-b5ffbaf51560"/>
+			</element>
+			<element kind="textField" uuid="632a1811-d87a-4d1f-a66c-e0d2b1da0d1c" positionType="Float" x="230" y="0" width="79" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{telefone}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="a8d70f5d-35f8-4623-89e7-ce7ed657ca38"/>
+			</element>
+			<element kind="textField" uuid="3a98be3a-784c-4f04-ba38-8a7c38f0de59" positionType="Float" x="310" y="0" width="79" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{email}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="70263ad4-4c04-47ca-83c7-b72b66e99a77"/>
+			</element>
+			<element kind="textField" uuid="4dc86273-fa9a-461f-b01e-f26f51f9c645" positionType="Float" x="389" y="0" width="79" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{especialidade}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="f9e37f89-d05d-4a63-b396-db424c67d34d"/>
+			</element>
+			<element kind="textField" uuid="b6b90975-0273-49ea-86b6-96ac92217da5" positionType="Float" x="468" y="0" width="85" height="20" fontName="Arial" fontSize="12.0" textAdjust="StretchHeight" blankWhenNull="true" bold="false" style="Detail">
+				<expression><![CDATA[$F{data_contratacao}]]></expression>
+				<property name="com.jaspersoft.studio.spreadsheet.connectionID" value="6ce3e506-4d51-42e7-b78e-54c19f381d0a"/>
+			</element>
+		</band>
+	</detail>
+	<lastPageFooter height="177">
+		<element kind="staticText" uuid="36aa233d-4305-48e6-974a-1bbf89bb3c8f" positionType="Float" mode="Opaque" x="0" y="147" width="556" height="30" backcolor="#E6E8E9" fontName="Serif" fontSize="9.0" italic="true" hTextAlign="Center" vTextAlign="Middle">
+			<text><![CDATA[THANKYOU FOR YOUR BUSINESS]]></text>
+		</element>
+	</lastPageFooter>
+</jasperReport>
